@@ -17,6 +17,7 @@ Public Function GenerateCombText() As String
     Dim i As Long, j As Long
     Dim combNum As Long, loadNum As Long
     Dim cellVal As Variant
+    Dim loadCell As Variant
     Dim line As String
     Dim result As String
     Dim hasData As Boolean
@@ -24,13 +25,11 @@ Public Function GenerateCombText() As String
     Set ws = ThisWorkbook.Sheets("Sheet1")
     Set ur = ws.UsedRange
 
-    ' UsedRangeの先頭行・列インデックス
     firstDataRow = ur.Row
     firstDataCol = ur.Column
     lastRow = firstDataRow + ur.Rows.Count - 1
     lastCol = firstDataCol + ur.Columns.Count - 1
 
-    ' データが最低2行2列必要（1行目:ヘッダー、A列:ヘッダー）
     If ur.Rows.Count < 2 Or ur.Columns.Count < 2 Then
         GenerateCombText = ""
         Exit Function
@@ -38,42 +37,32 @@ Public Function GenerateCombText() As String
 
     result = ""
 
-    ' j列 = コンバイン番号列（firstDataCol+1 から lastCol）
     For j = firstDataCol + 1 To lastCol
-        ' 1行目からコンバイン番号を取得
         cellVal = ws.Cells(firstDataRow, j).Value
-        If IsEmpty(cellVal) Or cellVal = "" Then GoTo NextColumn
-        If Not IsNumeric(cellVal) Then GoTo NextColumn
-        combNum = CLng(cellVal)
+        If Not IsEmpty(cellVal) And cellVal <> "" And IsNumeric(cellVal) Then
+            combNum = CLng(cellVal)
+            line = "Load comb " & combNum & " comb"
+            hasData = False
 
-        line = "Load comb " & combNum & " comb"
-        hasData = False
+            For i = firstDataRow + 1 To lastRow
+                loadCell = ws.Cells(i, firstDataCol).Value
+                If Not IsEmpty(loadCell) And loadCell <> "" And IsNumeric(loadCell) Then
+                    loadNum = CLng(loadCell)
+                    cellVal = ws.Cells(i, j).Value
+                    If Not IsEmpty(cellVal) And IsNumeric(cellVal) Then
+                        If CDbl(cellVal) <> 0 Then
+                            line = line & " " & loadNum & " " & FormatValue(CDbl(cellVal))
+                            hasData = True
+                        End If
+                    End If
+                End If
+            Next i
 
-        ' i行 = 荷重箇所行（firstDataRow+1 から lastRow）
-        For i = firstDataRow + 1 To lastRow
-            ' A列（firstDataCol）から荷重箇所番号を取得
-            Dim loadCell As Variant
-            loadCell = ws.Cells(i, firstDataCol).Value
-            If IsEmpty(loadCell) Or loadCell = "" Then GoTo NextRow
-            If Not IsNumeric(loadCell) Then GoTo NextRow
-            loadNum = CLng(loadCell)
-
-            ' 係数セル
-            cellVal = ws.Cells(i, j).Value
-            If IsEmpty(cellVal) Then GoTo NextRow
-            If Not IsNumeric(cellVal) Then GoTo NextRow
-            If CDbl(cellVal) = 0 Then GoTo NextRow
-
-            line = line & " " & loadNum & " " & FormatValue(CDbl(cellVal))
-            hasData = True
-NextRow:
-        Next i
-
-        If hasData Then
-            If result <> "" Then result = result & vbCrLf
-            result = result & line
+            If hasData Then
+                If result <> "" Then result = result & vbCrLf
+                result = result & line
+            End If
         End If
-NextColumn:
     Next j
 
     GenerateCombText = result
