@@ -3,6 +3,10 @@ Option Explicit
 
 Public Sub CopyRangeToOpenBook()
 
+    ' マクロ起動時点のアクティブシートを貼り付け先として確保
+    Dim destSheet As Worksheet
+    Set destSheet = ThisWorkbook.ActiveSheet
+
     ' STEP 1: コピー元ファイル選択
     Dim srcPath As Variant
     srcPath = Application.GetOpenFilename( _
@@ -10,79 +14,26 @@ Public Sub CopyRangeToOpenBook()
         Title:="コピー元ファイルを選択してください")
     If srcPath = False Then Exit Sub
 
-    ' STEP 2: コピー元シートの選択
     Dim srcWB As Workbook
     Set srcWB = Workbooks.Open(CStr(srcPath))
 
-    Dim sheetList As String
-    Dim ws As Worksheet
-    For Each ws In srcWB.Worksheets
-        sheetList = sheetList & ws.Name & vbCrLf
-    Next ws
-
-    Dim sheetName As String
-    sheetName = InputBox( _
-        "シート名を入力してください:" & vbCrLf & vbCrLf & sheetList, _
-        "シートの選択")
-    If sheetName = "" Then
-        srcWB.Close False
-        Exit Sub
-    End If
-
-    Dim srcWS As Worksheet
-    On Error Resume Next
-    Set srcWS = srcWB.Worksheets(sheetName)
-    On Error GoTo 0
-    If srcWS Is Nothing Then
-        MsgBox "シート「" & sheetName & "」が見つかりません。", vbExclamation
-        srcWB.Close False
-        Exit Sub
-    End If
-
-    ' STEP 3: コピー元範囲の入力
-    Dim rangeAddr As String
-    rangeAddr = InputBox( _
-        "コピー元の範囲を入力してください（例: A1:D30）", _
-        "範囲の指定")
-    If rangeAddr = "" Then
-        srcWB.Close False
-        Exit Sub
-    End If
-
+    ' STEP 2: コピー元範囲をマウスで選択
     Dim srcRange As Range
-    On Error Resume Next
-    Set srcRange = srcWS.Range(rangeAddr)
-    On Error GoTo 0
-    If srcRange Is Nothing Then
-        MsgBox "無効な範囲アドレスです: " & rangeAddr, vbExclamation
-        srcWB.Close False
-        Exit Sub
-    End If
-
-    ' STEP 4: 貼り付け先はマクロを実行しているブック
-    Dim destWB As Workbook
-    Set destWB = ThisWorkbook
-
-    ' STEP 5: 貼り付け先範囲のドラッグ選択
-    destWB.Activate
-
-    Dim destRange As Range
     On Error GoTo CancelDrag
-    Set destRange = Application.InputBox( _
-        Prompt:="貼り付け先をドラッグで選択してください", _
-        Title:="貼り付け先の選択", _
+    Set srcRange = Application.InputBox( _
+        Prompt:="コピー元の範囲をドラッグで選択してください", _
+        Title:="コピー元範囲の選択", _
         Type:=8)
     On Error GoTo 0
 
-    ' STEP 6: コピー＆貼り付け
+    ' STEP 3: コピー＆貼り付け（貼り付け先はA1固定）
     srcRange.Copy
-    destRange.PasteSpecial Paste:=xlPasteValues
-    destRange.PasteSpecial Paste:=xlPasteFormats
+    destSheet.Range("A1").PasteSpecial Paste:=xlPasteValues
+    destSheet.Range("A1").PasteSpecial Paste:=xlPasteFormats
     Application.CutCopyMode = False
 
     srcWB.Close False
 
-    ' STEP 7: 完了通知
     MsgBox "コピーが完了しました。", vbInformation
     Exit Sub
 
