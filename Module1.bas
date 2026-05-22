@@ -108,11 +108,7 @@ Public Sub CreateUserForm()
     Set frm = vbp.VBComponents.Add(3)
     frm.Name = "UserForm1"
 
-    With frm.Designer
-        .Caption = "荷重組合せ dat 出力"
-        .Width = 450
-        .Height = 370
-    End With
+    frm.Designer.Caption = "荷重組合せ dat 出力"
 
     Set ctrl = frm.Designer.Controls.Add("Forms.Label.1", "lblTemplate", True)
     With ctrl
@@ -188,6 +184,8 @@ Public Sub CreateUserForm()
     code = code & "Option Explicit" & vbCrLf
     code = code & "" & vbCrLf
     code = code & "Private Sub UserForm_Initialize()" & vbCrLf
+    code = code & "    Me.Width = 450" & vbCrLf
+    code = code & "    Me.Height = 370" & vbCrLf
     code = code & "    cmbTemplate.AddItem ""STRUDL dat""" & vbCrLf
     code = code & "    cmbTemplate.ListIndex = 0" & vbCrLf
     code = code & "    Call RefreshPreview" & vbCrLf
