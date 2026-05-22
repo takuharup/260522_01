@@ -1,6 +1,6 @@
 VERSION 5.00
 Begin {C62A69F0-16DC-11CE-9E98-00AA00574A4F} UserForm1
-   Caption         =   "è·é‡çµ„åˆã› dat å‡ºåŠ›"
+   Caption         =   "‰×d‘g‡‚¹ dat o—Í"
    ClientHeight    =   7560
    ClientLeft      =   120
    ClientTop       =   465
@@ -22,7 +22,7 @@ Begin {C62A69F0-16DC-11CE-9E98-00AA00574A4F} UserForm1
       Width           =   9480
    End
    Begin MSForms.CommandButton btnPreview
-      Caption         =   "ãƒ—ãƒ¬ãƒ“ãƒ¥ãƒ¼æ›´æ–°"
+      Caption         =   "ƒvƒŒƒrƒ…[XV"
       Height          =   420
       Left            =   120
       TabIndex        =   2
@@ -30,7 +30,7 @@ Begin {C62A69F0-16DC-11CE-9E98-00AA00574A4F} UserForm1
       Width           =   2160
    End
    Begin MSForms.CommandButton btnCreate
-      Caption         =   "ãƒ•ã‚¡ã‚¤ãƒ«ä½œæˆ"
+      Caption         =   "ƒtƒ@ƒCƒ‹ì¬"
       Height          =   420
       Left            =   2400
       TabIndex        =   3
@@ -38,7 +38,7 @@ Begin {C62A69F0-16DC-11CE-9E98-00AA00574A4F} UserForm1
       Width           =   2160
    End
    Begin MSForms.CommandButton btnCancel
-      Caption         =   "é–‰ã˜ã‚‹"
+      Caption         =   "•Â‚¶‚é"
       Height          =   420
       Left            =   4680
       TabIndex        =   4
@@ -46,14 +46,14 @@ Begin {C62A69F0-16DC-11CE-9E98-00AA00574A4F} UserForm1
       Width           =   1440
    End
    Begin MSForms.Label lblTemplate
-      Caption         =   "é››å½¢é¸æŠ:"
+      Caption         =   "—Œ`‘I‘ğ:"
       Height          =   240
       Left            =   120
       Top             =   165
       Width           =   960
    End
    Begin MSForms.Label lblPreview
-      Caption         =   "ãƒ—ãƒ¬ãƒ“ãƒ¥ãƒ¼:"
+      Caption         =   "ƒvƒŒƒrƒ…[:"
       Height          =   240
       Left            =   120
       Top             =   480
@@ -86,7 +86,7 @@ Private Sub RefreshPreview()
     Dim content As String
     content = GenerateCombText()
     If content = "" Then
-        txtPreview.Value = "(ãƒ‡ãƒ¼ã‚¿ãŒè¦‹ã¤ã‹ã‚Šã¾ã›ã‚“)"
+        txtPreview.Value = "(ƒf[ƒ^‚ªŒ©‚Â‚©‚è‚Ü‚¹‚ñ)"
     Else
         txtPreview.Value = content
     End If
@@ -100,7 +100,7 @@ Private Sub btnCreate_Click()
     Dim content As String
     content = GenerateCombText()
     If content = "" Then
-        MsgBox "ãƒ‡ãƒ¼ã‚¿ãŒè¦‹ã¤ã‹ã‚Šã¾ã›ã‚“ã€‚Sheet1ã®ãƒ‡ãƒ¼ã‚¿ã‚’ç¢ºèªã—ã¦ãã ã•ã„ã€‚", vbExclamation
+        MsgBox "ƒf[ƒ^‚ªŒ©‚Â‚©‚è‚Ü‚¹‚ñBSheet1‚Ìƒf[ƒ^‚ğŠm”F‚µ‚Ä‚­‚¾‚³‚¢B", vbExclamation
         Exit Sub
     End If
     Call SaveDatFile(content)

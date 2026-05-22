@@ -1,14 +1,14 @@
 Attribute VB_Name = "Module1"
 Option Explicit
 
-' æ•°å€¤ãƒ•ã‚©ãƒ¼ãƒãƒƒãƒˆ: æœ«å°¾ã®ä¸è¦ãªã‚¼ãƒ­ã¨å°æ•°ç‚¹ã‚’é™¤å»
+' ”’lƒtƒH[ƒ}ƒbƒg: ––”ö‚Ì•s—v‚Èƒ[ƒ‚Æ¬”“_‚ğœ‹
 Public Function FormatValue(v As Double) As String
     Dim s As String
     s = Format(v, "0.##########")
     FormatValue = s
 End Function
 
-' Sheet1ã®UsedRangeã‹ã‚‰STRUDLè·é‡çµ„åˆã›ãƒ†ã‚­ã‚¹ãƒˆã‚’ç”Ÿæˆ
+' Sheet1‚ÌUsedRange‚©‚çSTRUDL‰×d‘g‡‚¹ƒeƒLƒXƒg‚ğ¶¬
 Public Function GenerateCombText() As String
     Dim ws As Worksheet
     Dim ur As Range
@@ -68,7 +68,7 @@ Public Function GenerateCombText() As String
     GenerateCombText = result
 End Function
 
-' datãƒ•ã‚¡ã‚¤ãƒ«ã«ä¿å­˜ï¼ˆANSIï¼‰
+' datƒtƒ@ƒCƒ‹‚É•Û‘¶iANSIj
 Public Sub SaveDatFile(content As String)
     Dim defaultName As String
     Dim defaultPath As String
@@ -80,20 +80,20 @@ Public Sub SaveDatFile(content As String)
 
     savePath = Application.GetSaveAsFilename( _
         InitialFileName:=defaultPath, _
-        FileFilter:="DATãƒ•ã‚¡ã‚¤ãƒ« (*.dat), *.dat", _
-        Title:="ä¿å­˜å…ˆã‚’é¸æŠã—ã¦ãã ã•ã„")
+        FileFilter:="DATƒtƒ@ƒCƒ‹ (*.dat), *.dat", _
+        Title:="•Û‘¶æ‚ğ‘I‘ğ‚µ‚Ä‚­‚¾‚³‚¢")
 
-    If savePath = False Then Exit Sub  ' ã‚­ãƒ£ãƒ³ã‚»ãƒ«
+    If savePath = False Then Exit Sub  ' ƒLƒƒƒ“ƒZƒ‹
 
     fileNum = FreeFile
     Open CStr(savePath) For Output As #fileNum
     Print #fileNum, content
     Close #fileNum
 
-    MsgBox "ä¿å­˜ã—ã¾ã—ãŸ: " & CStr(savePath), vbInformation
+    MsgBox "•Û‘¶‚µ‚Ü‚µ‚½: " & CStr(savePath), vbInformation
 End Sub
 
-' UserForm1ã‚’è¡¨ç¤ºã™ã‚‹ã‚¨ãƒ³ãƒˆãƒªãƒã‚¤ãƒ³ãƒˆ
+' UserForm1‚ğ•\¦‚·‚éƒGƒ“ƒgƒŠƒ|ƒCƒ“ƒg
 Public Sub ShowForm()
     UserForm1.Show
 End Sub
