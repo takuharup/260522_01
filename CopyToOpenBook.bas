@@ -59,56 +59,9 @@ Public Sub CopyRangeToOpenBook()
         Exit Sub
     End If
 
-    ' STEP 4: 貼り付け先ブックの選択
-    Dim destCandidates() As Workbook
-    Dim destCount As Integer
-    destCount = 0
-
-    Dim wb As Workbook
-    For Each wb In Workbooks
-        If wb.Name <> ThisWorkbook.Name And wb.Name <> srcWB.Name Then
-            ReDim Preserve destCandidates(destCount)
-            Set destCandidates(destCount) = wb
-            destCount = destCount + 1
-        End If
-    Next wb
-
+    ' STEP 4: 貼り付け先はマクロを実行しているブック
     Dim destWB As Workbook
-    Select Case destCount
-        Case 0
-            MsgBox "貼り付け先のExcelを開いてから実行してください。", vbExclamation
-            srcWB.Close False
-            Exit Sub
-        Case 1
-            Set destWB = destCandidates(0)
-        Case Else
-            Dim bookList As String
-            Dim k As Integer
-            For k = 0 To destCount - 1
-                bookList = bookList & k + 1 & ": " & destCandidates(k).Name & vbCrLf
-            Next k
-            Dim choice As String
-            choice = InputBox( _
-                "貼り付け先を番号で選択してください:" & vbCrLf & vbCrLf & bookList, _
-                "貼り付け先の選択")
-            If choice = "" Then
-                srcWB.Close False
-                Exit Sub
-            End If
-            If Not IsNumeric(choice) Then
-                MsgBox "番号を入力してください。", vbExclamation
-                srcWB.Close False
-                Exit Sub
-            End If
-            Dim idx As Integer
-            idx = CInt(choice) - 1
-            If idx < 0 Or idx >= destCount Then
-                MsgBox "無効な番号です。", vbExclamation
-                srcWB.Close False
-                Exit Sub
-            End If
-            Set destWB = destCandidates(idx)
-    End Select
+    Set destWB = ThisWorkbook
 
     ' STEP 5: 貼り付け先範囲のドラッグ選択
     destWB.Activate
