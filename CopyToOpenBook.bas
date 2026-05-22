@@ -17,19 +17,27 @@ Public Sub CopyRangeToOpenBook()
     Dim srcWB As Workbook
     Set srcWB = Workbooks.Open(CStr(srcPath))
 
-    ' STEP 2: コピー元範囲をマウスで選択
+    ' STEP 2: コピー元範囲をマウスで選択（Ctrl+クリックで複数選択可）
     Dim srcRange As Range
     On Error GoTo CancelDrag
     Set srcRange = Application.InputBox( _
-        Prompt:="コピー元の範囲をドラッグで選択してください", _
+        Prompt:="コピー元の範囲をドラッグで選択してください" & vbCrLf & _
+                "（Ctrl+クリックで複数範囲を選択できます）", _
         Title:="コピー元範囲の選択", _
         Type:=8)
     On Error GoTo 0
 
-    ' STEP 3: コピー＆貼り付け（貼り付け先はA1固定）
-    srcRange.Copy
-    destSheet.Range("A1").PasteSpecial Paste:=xlPasteValues
-    destSheet.Range("A1").PasteSpecial Paste:=xlPasteFormats
+    ' STEP 3: エリアごとに順番にA1から縦に貼り付け
+    Dim pasteRow As Long
+    pasteRow = 1
+
+    Dim area As Range
+    For Each area In srcRange.Areas
+        area.Copy
+        destSheet.Cells(pasteRow, 1).PasteSpecial Paste:=xlPasteValues
+        destSheet.Cells(pasteRow, 1).PasteSpecial Paste:=xlPasteFormats
+        pasteRow = pasteRow + area.Rows.Count
+    Next area
     Application.CutCopyMode = False
 
     srcWB.Close False
