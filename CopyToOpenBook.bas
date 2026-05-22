@@ -27,16 +27,16 @@ Public Sub CopyRangeToOpenBook()
         Type:=8)
     On Error GoTo 0
 
-    ' STEP 3: エリアごとに順番にA1から縦に貼り付け
-    Dim pasteRow As Long
-    pasteRow = 1
+    ' STEP 3: エリアごとに順番にA1から横に貼り付け
+    Dim pasteCol As Long
+    pasteCol = 1
 
     Dim area As Range
     For Each area In srcRange.Areas
         area.Copy
-        destSheet.Cells(pasteRow, 1).PasteSpecial Paste:=xlPasteValues
-        destSheet.Cells(pasteRow, 1).PasteSpecial Paste:=xlPasteFormats
-        pasteRow = pasteRow + area.Rows.Count
+        destSheet.Cells(1, pasteCol).PasteSpecial Paste:=xlPasteValues
+        destSheet.Cells(1, pasteCol).PasteSpecial Paste:=xlPasteFormats
+        pasteCol = pasteCol + area.Columns.Count
     Next area
     Application.CutCopyMode = False
 
