@@ -1,14 +1,16 @@
 ' import_vba.vbs
-' Excel VBAモジュールをxlsmファイルにインポートするスクリプト
-' 使い方: cscript import_vba.vbs <xlsmファイルのフルパス>
+' Usage: cscript import_vba.vbs <full path to xlsm file>
 
 Option Explicit
 
-Dim xlApp, wb, vbProj
-Dim xlsmPath, scriptDir
+Dim xlApp
+Dim wb
+Dim vbProj
+Dim xlsmPath
+Dim scriptDir
 
 If WScript.Arguments.Count < 1 Then
-    WScript.Echo "使い方: cscript import_vba.vbs <xlsmファイルのフルパス>"
+    WScript.Echo "Usage: cscript import_vba.vbs <xlsm-file-path>"
     WScript.Quit 1
 End If
 
@@ -22,23 +24,14 @@ xlApp.DisplayAlerts = False
 Set wb = xlApp.Workbooks.Open(xlsmPath)
 Set vbProj = wb.VBProject
 
-' 既存モジュール削除
-Dim comp
-For Each comp In vbProj.VBComponents
-    If comp.Name = "Module1" Then
-        vbProj.VBComponents.Remove comp
-    End If
-Next
+' Remove existing components by name (no For Each + Remove = no iterator error)
+On Error Resume Next
+vbProj.VBComponents.Remove vbProj.VBComponents("Module1")
+vbProj.VBComponents.Remove vbProj.VBComponents("UserForm1")
+Err.Clear
+On Error GoTo 0
 
-' Module1インポート
 vbProj.VBComponents.Import scriptDir & "Module1.bas"
-
-' UserForm1インポート（既存フォームを削除してからインポート）
-For Each comp In vbProj.VBComponents
-    If comp.Name = "UserForm1" Then
-        vbProj.VBComponents.Remove comp
-    End If
-Next
 vbProj.VBComponents.Import scriptDir & "UserForm1.frm"
 
 wb.Save
@@ -46,4 +39,4 @@ wb.Close
 
 xlApp.Quit
 
-WScript.Echo "インポート完了: " & xlsmPath
+WScript.Echo "Done: " & xlsmPath
